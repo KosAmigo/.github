@@ -8,6 +8,7 @@
 
 <a href="https://kosamigo.duckdns.org"><img src="https://img.shields.io/badge/지금_체험하기-kosamigo.duckdns.org-7C3AED?style=for-the-badge&logo=googlechrome&logoColor=white" alt="체험하기"></a>
 <a href="https://kosamigo.github.io/.github/"><img src="https://img.shields.io/badge/서버_없이_둘러보기-화면_흐름-0EA5E9?style=for-the-badge&logo=githubpages&logoColor=white" alt="화면 흐름 미리보기"></a>
+<a href="https://kosamigo.github.io/.github/api/"><img src="https://img.shields.io/badge/API_명세-Swagger-85EA2D?style=for-the-badge&logo=swagger&logoColor=black" alt="API 명세"></a>
 <a href="https://github.com/KosAmigo/pAIr-docs"><img src="https://img.shields.io/badge/문서-pAIr--docs-24292F?style=for-the-badge&logo=readthedocs&logoColor=white" alt="문서"></a>
 
 <img src="https://raw.githubusercontent.com/KosAmigo/pAIr-docs/main/%EC%84%A4%EA%B3%84/%ED%99%94%EB%A9%B4%EC%84%A4%EA%B3%84%EC%84%9C/img/01-home.jpg" width="820" alt="pAIr 홈 화면">
