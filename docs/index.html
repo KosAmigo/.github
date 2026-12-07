@@ -1,0 +1,499 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>pAIr 화면 미리보기</title>
+<meta name="description" content="서버 없이 보는 pAIr 화면 흐름 캡처 미리보기. 자가진단, 실전 시험, 기업 콘솔, 관리자.">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+:root {
+  --bg: #f6f7fb;
+  --surface: #ffffff;
+  --ink: #14182b;
+  --ink-2: #4a5170;
+  --line: #e3e6f0;
+  --brand: #4f46e5;
+  --brand-ink: #ffffff;
+  --brand-soft: #eceafd;
+  --warn-bg: #fff6e0;
+  --warn-ink: #7a5300;
+  --radius: 16px;
+  --shadow: 0 1px 2px rgba(20, 24, 43, .06), 0 8px 24px rgba(20, 24, 43, .06);
+  --ease: cubic-bezier(.2, .7, .2, 1);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0e1020;
+    --surface: #171a2e;
+    --ink: #eef0fb;
+    --ink-2: #aab0d0;
+    --line: #2a2f4d;
+    --brand: #8b85ff;
+    --brand-ink: #0e1020;
+    --brand-soft: #25264a;
+    --warn-bg: #2d2511;
+    --warn-ink: #f2cf7a;
+    --shadow: 0 1px 2px rgba(0, 0, 0, .4), 0 8px 24px rgba(0, 0, 0, .35);
+  }
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Pretendard", -apple-system, "Segoe UI", "Malgun Gothic", sans-serif;
+  font-weight: 500;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  text-wrap: pretty;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+.wrap { max-width: 1240px; margin: 0 auto; padding: 0 20px; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--brand); outline-offset: 2px; border-radius: 6px; }
+
+/* 맨 위 */
+.top { padding: 40px 0 8px; }
+.eyebrow {
+  font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  font-size: 12px; letter-spacing: .08em; text-transform: uppercase;
+  color: var(--brand); font-weight: 700;
+}
+h1 { margin: 6px 0 10px; font-size: clamp(28px, 5vw, 44px); line-height: 1.2; font-weight: 800; letter-spacing: -.02em; text-wrap: balance; }
+.lead { margin: 0; max-width: 46em; font-size: clamp(16px, 2.2vw, 18px); color: var(--ink-2); font-weight: 600; }
+.links { display: flex; flex-wrap: wrap; gap: 10px; margin: 20px 0 14px; }
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  min-height: 44px; padding: 0 18px; border-radius: 12px;
+  border: 1px solid var(--line); background: var(--surface); color: var(--ink);
+  font: inherit; font-weight: 700; font-size: 15px; text-decoration: none; cursor: pointer;
+  transition: transform .15s var(--ease), background-color .15s, border-color .15s;
+}
+.btn[hidden] { display: none; }
+.btn:hover { border-color: var(--brand); }
+.btn:active { transform: scale(.97); }
+.btn.primary { background: var(--brand); color: var(--brand-ink); border-color: var(--brand); }
+.btn[disabled] { opacity: .4; cursor: default; pointer-events: none; }
+.notice {
+  display: flex; gap: 10px; align-items: flex-start;
+  background: var(--warn-bg); color: var(--warn-ink);
+  border-radius: 12px; padding: 12px 16px; font-size: 14.5px; font-weight: 600; max-width: 46em;
+}
+.notice b { font-weight: 800; }
+
+/* 탭 */
+.tabs-bar { position: sticky; top: 0; z-index: 5; background: color-mix(in srgb, var(--bg) 90%, transparent); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); margin-top: 24px; }
+.tabs { display: flex; gap: 8px; overflow-x: auto; padding: 10px 0; scrollbar-width: none; }
+.tabs::-webkit-scrollbar { display: none; }
+.tab {
+  flex: 0 0 auto; min-height: 44px; padding: 0 16px; border-radius: 999px;
+  border: 1px solid var(--line); background: var(--surface); color: var(--ink-2);
+  font: inherit; font-weight: 700; font-size: 15px; cursor: pointer;
+  transition: transform .15s var(--ease), background-color .15s, color .15s;
+}
+.tab:active { transform: scale(.97); }
+.tab .n { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 12px; opacity: .7; margin-left: 6px; }
+.tab[aria-selected="true"] { background: var(--brand); color: var(--brand-ink); border-color: var(--brand); }
+
+/* 단계 */
+.flow-desc { margin: 20px 0 4px; color: var(--ink-2); font-weight: 600; font-size: 15.5px; }
+.stage { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(300px, 1fr); gap: 24px; margin: 16px 0 24px; align-items: start; }
+.shot-card { background: var(--surface); border-radius: var(--radius); box-shadow: var(--shadow); padding: 10px; }
+.shot-btn { display: block; width: 100%; padding: 0; border: 0; background: var(--bg); border-radius: 10px; overflow: hidden; cursor: zoom-in; position: relative; }
+.shot-btn img { display: block; width: 100%; height: auto; outline: 1px solid rgba(0, 0, 0, .08); outline-offset: -1px; border-radius: 10px; }
+.shot-btn + .shot-btn { margin-top: 10px; }
+.zoom-hint { position: absolute; right: 10px; bottom: 10px; background: rgba(20, 24, 43, .75); color: #fff; font-size: 12.5px; font-weight: 700; padding: 4px 10px; border-radius: 999px; pointer-events: none; }
+.more-note { margin: 8px 4px 2px; font-size: 13.5px; color: var(--ink-2); font-weight: 600; }
+.shot-area.swap { animation: fadeUp .28s var(--ease); }
+@keyframes fadeUp { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+.info { background: var(--surface); border-radius: var(--radius); box-shadow: var(--shadow); padding: 22px; position: sticky; top: 76px; }
+.step-label { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 12.5px; font-weight: 700; color: var(--brand); letter-spacing: .06em; }
+.info h2 { margin: 4px 0 8px; font-size: 24px; line-height: 1.3; font-weight: 800; letter-spacing: -.01em; text-wrap: balance; }
+.path { display: inline-block; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 13px; background: var(--brand-soft); color: var(--brand); padding: 3px 10px; border-radius: 8px; font-weight: 700; word-break: break-all; }
+.info ul { margin: 16px 0 0; padding: 0; list-style: none; display: grid; gap: 10px; }
+.info li { position: relative; padding-left: 18px; font-size: 16px; font-weight: 500; }
+.info li::before { content: ""; position: absolute; left: 2px; top: .7em; width: 6px; height: 6px; border-radius: 50%; background: var(--brand); }
+.info.swap { animation: fadeUp .28s var(--ease); }
+
+/* 조작 */
+.nav { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 22px; }
+.dots { display: flex; flex-wrap: wrap; gap: 0; justify-content: center; }
+.dot { width: 28px; height: 44px; border: 0; background: none; padding: 0; cursor: pointer; display: grid; place-items: center; }
+.dot::after { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--line); transition: transform .2s var(--ease), background-color .2s; }
+.dot[aria-current="step"]::after { background: var(--brand); transform: scale(1.5); }
+.dot:hover::after { background: var(--ink-2); }
+.dot[aria-current="step"]:hover::after { background: var(--brand); }
+.kbd-hint { font-size: 13px; color: var(--ink-2); margin: 10px 0 0; font-weight: 600; }
+.next-flow { margin-top: 14px; width: 100%; }
+
+.foot { padding: 28px 0 56px; color: var(--ink-2); font-size: 14px; font-weight: 600; border-top: 1px solid var(--line); }
+.foot p { margin: 4px 0; }
+
+/* 크게 보기 */
+dialog.lb { border: 0; padding: 0; background: transparent; max-width: 100vw; max-height: 100vh; width: 100vw; height: 100vh; }
+dialog.lb::backdrop { background: rgba(8, 10, 24, .88); }
+.lb-inner { width: 100%; height: 100%; display: flex; flex-direction: column; }
+.lb-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 16px; color: #fff; font-weight: 700; }
+.lb-bar .btn { background: rgba(255, 255, 255, .12); color: #fff; border-color: rgba(255, 255, 255, .25); }
+.lb-scroll { flex: 1; overflow: auto; padding: 0 16px 24px; text-align: center; -webkit-overflow-scrolling: touch; }
+.lb-scroll img { max-width: 100%; height: auto; border-radius: 8px; background: #fff; }
+.lb-scroll.full img { max-width: none; width: 2000px; }
+
+/* 모바일 */
+@media (max-width: 860px) {
+  .stage { grid-template-columns: 1fr; gap: 14px; }
+  .info { position: static; padding: 18px; }
+  .info h2 { font-size: 21px; }
+  .wrap { padding: 0 16px; }
+  .top { padding-top: 28px; }
+  .btn.nav-btn { flex: 1; }
+  .kbd-hint { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
+</style>
+</head>
+<body>
+
+<header class="top wrap">
+  <div class="eyebrow">pAIr screen preview</div>
+  <h1>pAIr 화면 미리보기</h1>
+  <p class="lead">pAIr는 AI를 얼마나 잘 쓰는지 풀이 과정까지 보고 평가하는 진단 플랫폼입니다. 서버를 켜지 않고도 화면이 어떻게 이어지는지 캡처로 따라가 볼 수 있습니다.</p>
+  <div class="links">
+    <a class="btn primary" href="https://kosamigo.duckdns.org" target="_blank" rel="noopener">실제 서비스 열기</a>
+    <a class="btn" href="https://github.com/KosAmigo" target="_blank" rel="noopener">GitHub 조직</a>
+    <a class="btn" href="https://github.com/KosAmigo/pAIr-docs" target="_blank" rel="noopener">문서 저장소</a>
+  </div>
+  <div class="notice" role="note"><span><b>서버 없이 보는 캡처 미리보기입니다.</b> 비용 때문에 실제 서비스는 꺼 둘 때가 있어, 열리지 않을 수 있습니다. 아래 화면은 2026년 12월 7일 기준 캡처입니다.</span></div>
+</header>
+
+<div class="tabs-bar">
+  <div class="wrap">
+    <div class="tabs" role="tablist" aria-label="화면 흐름 고르기" id="tabs"></div>
+  </div>
+</div>
+
+<main class="wrap" id="main">
+  <p class="flow-desc" id="flowDesc"></p>
+  <section class="stage" aria-live="polite">
+    <div class="shot-card"><div class="shot-area" id="shots"></div></div>
+    <aside class="info" id="info">
+      <div class="step-label" id="stepLabel"></div>
+      <h2 id="title"></h2>
+      <span class="path" id="path"></span>
+      <ul id="points"></ul>
+    </aside>
+  </section>
+
+  <nav class="nav" aria-label="단계 이동">
+    <button class="btn nav-btn" id="prev" type="button">이전</button>
+    <div class="dots" id="dots"></div>
+    <button class="btn primary nav-btn" id="next" type="button">다음</button>
+  </nav>
+  <p class="kbd-hint">키보드 왼쪽, 오른쪽 화살표로도 넘길 수 있고, 캡처를 누르면 크게 볼 수 있습니다.</p>
+  <button class="btn next-flow" id="nextFlow" type="button" hidden></button>
+</main>
+
+<footer class="wrap foot">
+  <p>화면 설명은 pAIr 화면설계서 내용을 줄여 옮겼습니다. 자세한 항목 설명은 문서 저장소에서 볼 수 있습니다.</p>
+</footer>
+
+<dialog class="lb" id="lb" aria-label="캡처 크게 보기">
+  <div class="lb-inner">
+    <div class="lb-bar">
+      <span id="lbTitle"></span>
+      <span style="display:flex;gap:8px">
+        <button class="btn" id="lbFit" type="button">원본 크기</button>
+        <button class="btn" id="lbClose" type="button">닫기</button>
+      </span>
+    </div>
+    <div class="lb-scroll" id="lbScroll"><img id="lbImg" alt=""></div>
+  </div>
+</dialog>
+
+<script>
+var FLOWS = [
+  {
+    id: "self", name: "자가진단",
+    desc: "개인이 과제를 골라 브라우저 편집기와 AI 채팅으로 풀고, AI 채점 리포트와 복기 트리를 보는 흐름입니다.",
+    next: "실전 시험",
+    steps: [
+      { img: ["01-home.jpg"], title: "홈", path: "/", points: [
+        "서비스 소개와 자가진단 시작 버튼이 있는 첫 화면입니다.",
+        "결과물만이 아니라 AI 활용, 통제, 판단까지 풀이 과정 전체를 기록해 평가한다고 알립니다.",
+        "아래로 내리면 복기, 리포트, 실전 시험, 과제 생성, 감독 소개가 차례로 나옵니다."] },
+      { img: ["02-login.jpg"], title: "로그인, 회원가입", path: "/login", points: [
+        "이메일과 비밀번호로 로그인합니다. 가입은 /signup 화면에서 합니다.",
+        "왼쪽에는 6가지 역량 채점, 아쉬운 순간으로 돌아가 다시 풀기 같은 핵심 약속이 보입니다.",
+        "로그인하면 가려던 화면으로, 없으면 역할별 첫 화면으로 이동합니다."] },
+      { img: ["03-tasks.jpg"], title: "과제 목록", path: "/tasks", points: [
+        "개발, 비개발 직군과 20분, 40분, 60분 시간으로 과제를 거르고 제목으로 찾습니다.",
+        "내 수준에 맞춘 추천 과제와 내 티어 카드가 함께 보입니다.",
+        "도전 버튼을 누르면 응시가 만들어지고 응시 화면으로 이동합니다. 응시를 시작하면 크레딧을 씁니다."] },
+      { img: ["04-dashboard.jpg"], title: "대시보드", path: "/dashboard", points: [
+        "채점된 응시의 평균 점수와 6역량 레이더 차트를 한눈에 봅니다.",
+        "역량별 평균 막대와 최근 점수 변화 그래프가 있습니다.",
+        "가장 강한 역량과, 다음에 키울 가장 낮은 역량을 알려 줍니다."] },
+      { img: ["05-exam.jpg"], title: "응시 화면", path: "/exam/{attemptId}", points: [
+        "과제 설명, 코드 편집기, 출력 창, AI 도우미 대화가 한 화면에 있습니다.",
+        "빌드와 테스트 실행 버튼이 있고, 글을 고치면 약 2초 뒤 자동 저장됩니다.",
+        "AI에게 한 질문마다 #T01 같은 번호가 붙고, 이 번호가 리포트의 근거로 쓰입니다.",
+        "제출하면 파일과 AI 대화가 잠기고 후속 질문으로 넘어갑니다."] },
+      { img: ["06-report.jpg"], title: "리포트", path: "/report/{attemptId}", points: [
+        "총점과 6역량 레이더, 결과 점수와 과정 점수를 보여 줍니다.",
+        "잘한 점, 아쉬운 점, 다음에 해 볼 것을 3줄로 요약합니다.",
+        "다음에 키울 역량과 연습 방법, 이번 응시로 바뀐 MMR과 티어도 나옵니다."] },
+      { img: ["07-report-detail.jpg"], title: "리포트 자세히", path: "/report/{attemptId} (아래쪽)", points: [
+        "역량마다 받은 점수와 체크 항목별 근거를 펼쳐 볼 수 있습니다.",
+        "근거 칩(#T01 등)을 누르면 AI 대화의 해당 질문으로 바로 이동합니다.",
+        "지난 응시와 비교한 역량별 점수 변화가 있고, 숨은 테스트는 통과 개수만 보여 줍니다."] },
+      { img: ["08-reports.jpg"], title: "내 기록", path: "/reports", points: [
+        "지금까지 푼 응시가 한 줄씩 쌓입니다. 과제 이름, 일시, 언어, 점수가 보입니다.",
+        "최근 응시가 위에 오고, 누르면 그 응시의 리포트로 이동합니다."] },
+      { img: ["09-review.jpg"], title: "복기", path: "/review", points: [
+        "AI에게 질문한 순서대로 갈래 트리를 그려 줍니다. 가지 위 숫자는 점수가 바뀐 만큼입니다.",
+        "아쉬운 질문 시점으로 돌아가 다시 풀면 새 갈래가 생깁니다.",
+        "두 갈래(A, B)를 골라 점수와 질문 차이를 나란히 비교할 수 있습니다."] },
+      { img: ["10-ranking.jpg"], title: "랭킹", path: "/ranking", points: [
+        "3주 단위 시즌의 종합(MMR) 순위와 과제별 최고점 순위가 있습니다.",
+        "내 티어, MMR, 상위 몇 %와 시즌 보상표를 보여 줍니다.",
+        "마이페이지에서 랭킹 공개를 켠 사람만 순위표에 보입니다."] }
+    ]
+  },
+  {
+    id: "live", name: "실전 시험",
+    desc: "기업이 초대한 지원자가 메일의 입장 링크로 들어와, 감독 아래에서 시험을 보는 흐름입니다.",
+    next: "기업 콘솔",
+    steps: [
+      { img: ["11-entry-info.jpg"], title: "입장 1: 시험 정보", path: "/entry", points: [
+        "메일로 받은 입장 링크로 들어오면 회사, 시험 이름, 시작 시각, 시험 길이가 적힌 입장권이 보입니다.",
+        "연결이 끊겨도 5분 안에는 같은 링크로 다시 들어올 수 있습니다.",
+        "실전 시험은 복기를 제공하지 않고, 제출한 뒤에는 답안을 고칠 수 없습니다."] },
+      { img: ["12-entry-consent.jpg"], title: "입장 2: 응시자 정보와 동의", path: "/entry", points: [
+        "응시자 이름과 이메일을 확인합니다. 고칠 일이 있으면 기업 담당자에게 문의합니다.",
+        "필수 동의 3개(개인정보 수집과 이용, 브라우저 감독, AI 대화 기록 평가 활용)에 모두 동의해야 다음으로 갑니다."] },
+      { img: ["13-entry-env.jpg", "13b-entry-env-2.jpg"], title: "입장 3: 환경 점검", path: "/entry (서버 추론 감독 회차만)", points: [
+        "웹캠으로 얼굴과 어깨가 보이는지 확인하고, 휴대폰은 QR 코드로 보조 카메라로 연결합니다.",
+        "양쪽 귀와 손목을 보여 주고, 두 손과 키보드, 마우스가 한 화면에 보여야 통과합니다.",
+        "이 단계는 서버 추론 감독을 켠 회차에만 있습니다. 캡처의 웹캠 영상은 가짜 카메라입니다."] },
+      { img: ["14-entry-waiting.jpg"], title: "입장 4: 대기실", path: "/entry", points: [
+        "시작까지 남은 시간을 카운트다운으로 보여 줍니다. 시간이 되면 응시 화면으로 자동 이동합니다.",
+        "연결이 끊겼을 때의 5분 유예, 전체 화면 유지, 외부 AI 사용 금지 같은 규칙을 안내합니다."] },
+      { img: ["15-live-exam.jpg"], title: "실전 응시", path: "/exam/{attemptId}?mode=live", points: [
+        "자가진단 응시 화면과 같은 편집기, 출력 창, AI 도우미로 시험을 봅니다.",
+        "남은 시간은 회차 종료 시각 기준이고, 종료 시각이 되면 풀던 내용이 자동 제출됩니다.",
+        "전체 화면 시작 버튼과 화면 이탈 횟수가 보입니다. 과제가 여러 개면 탭으로 오가며 풉니다."] }
+    ]
+  },
+  {
+    id: "console", name: "기업 콘솔",
+    desc: "기업 담당자가 시험 회차를 만들고, 지원자를 초대하고, 결과를 보는 흐름입니다.",
+    next: "관리자",
+    steps: [
+      { img: ["16-console-sessions.jpg"], title: "회차 목록", path: "/console/sessions", points: [
+        "진행 중, 예정, 종료 회차 개수를 보고 탭으로 바꿔 봅니다.",
+        "진행 중 회차 카드에는 남은 시간, 입장 인원, 확인하지 않은 감독 이벤트 수가 보입니다.",
+        "회차 만들기 버튼으로 새 회차를 만들고, 카드를 누르면 상세로 이동합니다."] },
+      { img: ["17-console-session-new.jpg", "17b-console-session-new-2.jpg"], title: "회차 만들기", path: "/console/sessions/new", points: [
+        "빠른 구성은 직무, 총 시간, 중점을 고르면 과제를 채워 주고, 직접 고르기도 할 수 있습니다.",
+        "날짜와 시간, 대상자 CSV 올리기, 감독 설정, 채점 방식(배치 또는 즉시)을 정합니다.",
+        "대상자마다 다른 입장 링크가 메일로 나갑니다. 시작 전까지는 고치거나 취소할 수 있습니다."] },
+      { img: ["18-console-session-detail.jpg", "18b-console-session-detail-2.jpg"], title: "회차 결과", path: "/console/sessions/{sessionId}", points: [
+        "평균 총점, 최고 점수, 점수 분포와 상위, 하위 응시자 순위를 봅니다.",
+        "개요, 대상자, 실시간 현황, 점검 미통과, 결과 탭으로 나뉩니다.",
+        "6역량별 분포와 응시자별 결과 표, 감독 이벤트 요약을 보고 응시자 리포트로 들어갑니다."] }
+    ]
+  },
+  {
+    id: "admin", name: "관리자",
+    desc: "운영 관리자가 AI로 과제를 만들고, 사람이 검수해 공개하는 흐름입니다.",
+    next: "자가진단",
+    steps: [
+      { img: ["19-admin-tasks.jpg"], title: "과제 목록", path: "/console/tasks", points: [
+        "검수 전, 자가진단, 실전 과제 개수를 요약하고 공개 상태 탭으로 나눠 봅니다.",
+        "검수 전 과제는 사람이 확인해야 공개됩니다.",
+        "AI가 만든 과제가 자동 검사를 통과하지 못하면 실패 표시가 붙습니다."] },
+      { img: ["20-admin-task-new.jpg"], title: "과제 생성", path: "/console/tasks/new", points: [
+        "자동 생성은 AI가 주제까지 골라 여러 개를 만들고, 직접 만들기는 주제와 함정을 정해 1개를 만듭니다.",
+        "직군, 용도, 제한 시간, 개수, 생성 방식을 고르면 예상 비용이 나옵니다.",
+        "주제 추천을 먼저 받아 고른 것만 만들 수도 있습니다."] },
+      { img: ["21-admin-task-review.jpg"], title: "과제 검수", path: "/console/tasks/{taskId}", points: [
+        "AI 생성 표시와 자동 확인 결과를 보고, 과제 설명, 요구사항, 후속 질문을 확인합니다.",
+        "응시자에게 보일 화면을 미리 보고, 자가진단 또는 실전으로 올려 공개합니다.",
+        "파일 탭에서 응시자에게 보이는 파일과 숨은 테스트, 정답을 봅니다."] }
+    ]
+  }
+];
+
+var IMG_DIR = "img/";
+var tabsEl = document.getElementById("tabs");
+var shotsEl = document.getElementById("shots");
+var infoEl = document.getElementById("info");
+var dotsEl = document.getElementById("dots");
+var prevBtn = document.getElementById("prev");
+var nextBtn = document.getElementById("next");
+var nextFlowBtn = document.getElementById("nextFlow");
+var lb = document.getElementById("lb");
+var lbImg = document.getElementById("lbImg");
+var lbScroll = document.getElementById("lbScroll");
+var lbFit = document.getElementById("lbFit");
+
+var fi = 0, si = 0, first = true;
+
+function pad(n) { return n < 10 ? "0" + n : "" + n; }
+
+function buildTabs() {
+  FLOWS.forEach(function (f, i) {
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "tab"; b.setAttribute("role", "tab");
+    b.id = "tab-" + f.id;
+    b.innerHTML = f.name + '<span class="n">' + f.steps.length + "</span>";
+    b.addEventListener("click", function () { go(i, 0); });
+    tabsEl.appendChild(b);
+  });
+}
+
+function buildDots() {
+  dotsEl.innerHTML = "";
+  FLOWS[fi].steps.forEach(function (s, i) {
+    var d = document.createElement("button");
+    d.type = "button"; d.className = "dot";
+    d.setAttribute("aria-label", (i + 1) + "단계 " + s.title);
+    d.addEventListener("click", function () { go(fi, i); });
+    dotsEl.appendChild(d);
+  });
+}
+
+function render(animate) {
+  var f = FLOWS[fi], s = f.steps[si], total = f.steps.length;
+  Array.prototype.forEach.call(tabsEl.children, function (b, i) {
+    b.setAttribute("aria-selected", i === fi ? "true" : "false");
+  });
+  document.getElementById("flowDesc").textContent = f.desc;
+  document.getElementById("stepLabel").textContent = "STEP " + pad(si + 1) + " / " + pad(total);
+  document.getElementById("title").textContent = s.title;
+  document.getElementById("path").textContent = s.path;
+  var ul = document.getElementById("points");
+  ul.innerHTML = "";
+  s.points.forEach(function (p) {
+    var li = document.createElement("li"); li.textContent = p; ul.appendChild(li);
+  });
+
+  shotsEl.innerHTML = "";
+  s.img.forEach(function (name, k) {
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "shot-btn";
+    b.setAttribute("aria-label", s.title + " 캡처 크게 보기");
+    var im = document.createElement("img");
+    im.src = IMG_DIR + name;
+    im.alt = s.title + " 화면 캡처" + (s.img.length > 1 ? " " + (k + 1) : "");
+    im.decoding = "async";
+    if (!(first && k === 0)) im.loading = "lazy";
+    im.width = 1440; im.height = k === 0 ? 900 : 1330;
+    b.appendChild(im);
+    var z = document.createElement("span"); z.className = "zoom-hint"; z.textContent = "크게 보기";
+    b.appendChild(z);
+    b.addEventListener("click", function () { openLb(IMG_DIR + name, s.title); });
+    shotsEl.appendChild(b);
+    if (k === 0 && s.img.length > 1) {
+      var note = document.createElement("p"); note.className = "more-note";
+      note.textContent = "아래 캡처는 같은 화면의 아래쪽입니다.";
+      shotsEl.appendChild(note);
+    }
+  });
+
+  Array.prototype.forEach.call(dotsEl.children, function (d, i) {
+    if (i === si) d.setAttribute("aria-current", "step"); else d.removeAttribute("aria-current");
+  });
+  prevBtn.disabled = (fi === 0 && si === 0);
+  var last = si === total - 1;
+  nextBtn.disabled = last;
+  if (last) {
+    nextFlowBtn.hidden = false;
+    nextFlowBtn.textContent = "다음 흐름 보기: " + f.next;
+    nextFlowBtn.classList.add("primary");
+  } else {
+    nextFlowBtn.hidden = true;
+  }
+
+  if (animate) {
+    [shotsEl, infoEl].forEach(function (el) {
+      el.classList.remove("swap"); void el.offsetWidth; el.classList.add("swap");
+    });
+  }
+  try { history.replaceState(null, "", "#" + f.id + "-" + (si + 1)); } catch (e) {}
+  first = false;
+}
+
+function go(f, s, noScroll) {
+  var flowChanged = f !== fi;
+  fi = f; si = s;
+  if (flowChanged || !dotsEl.children.length) buildDots();
+  render(true);
+  if (flowChanged) {
+    var active = document.getElementById("tab-" + FLOWS[fi].id);
+    if (active && active.scrollIntoView) active.scrollIntoView({ inline: "center", block: "nearest" });
+  }
+}
+
+function step(d) {
+  var t = FLOWS[fi].steps.length;
+  var n = si + d;
+  if (n < 0) { if (fi > 0) go(fi - 1, FLOWS[fi - 1].steps.length - 1); return; }
+  if (n >= t) return;
+  go(fi, n);
+}
+
+prevBtn.addEventListener("click", function () { step(-1); });
+nextBtn.addEventListener("click", function () { step(1); });
+nextFlowBtn.addEventListener("click", function () {
+  var n = (fi + 1) % FLOWS.length;
+  go(n, 0);
+  var m = document.getElementById("main");
+  if (m && m.scrollIntoView) m.scrollIntoView({ block: "start" });
+});
+
+document.addEventListener("keydown", function (e) {
+  if (e.altKey || e.ctrlKey || e.metaKey) return;
+  if (lb.open) return;
+  var t = e.target && e.target.tagName;
+  if (t === "INPUT" || t === "TEXTAREA" || t === "SELECT") return;
+  if (e.key === "ArrowLeft") { step(-1); }
+  else if (e.key === "ArrowRight") { step(1); }
+});
+
+/* 크게 보기 */
+function openLb(src, title) {
+  lbImg.src = src; lbImg.alt = title + " 캡처 크게 보기";
+  document.getElementById("lbTitle").textContent = title;
+  lbScroll.classList.remove("full"); lbFit.textContent = "원본 크기";
+  lbScroll.scrollTop = 0;
+  if (lb.showModal) lb.showModal(); else lb.setAttribute("open", "");
+}
+document.getElementById("lbClose").addEventListener("click", function () { lb.close(); });
+lbFit.addEventListener("click", function () {
+  var full = lbScroll.classList.toggle("full");
+  lbFit.textContent = full ? "화면에 맞추기" : "원본 크기";
+});
+lb.addEventListener("click", function (e) { if (e.target === lb || e.target === lbScroll) lb.close(); });
+
+buildTabs();
+(function init() {
+  var h = (location.hash || "").replace("#", "").split("-");
+  var f = 0, s = 0;
+  FLOWS.forEach(function (x, i) { if (x.id === h[0]) f = i; });
+  var n = parseInt(h[1], 10);
+  if (n >= 1 && n <= FLOWS[f].steps.length) s = n - 1;
+  fi = f; si = s;
+  buildDots();
+  render(false);
+})();
+</script>
+</body>
+</html>
