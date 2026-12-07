@@ -7,6 +7,7 @@
 정답 코드만 보는 시험이 아니라, AI에게 무엇을 맡기고 어떻게 확인하고 어디서 직접 판단했는지를 잽니다.
 
 <a href="https://kosamigo.duckdns.org"><img src="https://img.shields.io/badge/지금_체험하기-kosamigo.duckdns.org-7C3AED?style=for-the-badge&logo=googlechrome&logoColor=white" alt="체험하기"></a>
+<a href="https://kosamigo.github.io/.github/"><img src="https://img.shields.io/badge/서버_없이_둘러보기-화면_흐름-0EA5E9?style=for-the-badge&logo=githubpages&logoColor=white" alt="화면 흐름 미리보기"></a>
 <a href="https://github.com/KosAmigo/pAIr-docs"><img src="https://img.shields.io/badge/문서-pAIr--docs-24292F?style=for-the-badge&logo=readthedocs&logoColor=white" alt="문서"></a>
 
 <img src="https://raw.githubusercontent.com/KosAmigo/pAIr-docs/main/%EC%84%A4%EA%B3%84/%ED%99%94%EB%A9%B4%EC%84%A4%EA%B3%84%EC%84%9C/img/01-home.jpg" width="820" alt="pAIr 홈 화면">
@@ -23,7 +24,7 @@
 | 4 | 제출하면 AI 채점 모델 4표가 대화와 작업 기록을 근거로 6개 역량 점수를 매깁니다 |
 | 5 | **리포트**에서 근거 대화 인용과 코칭을 보고, **복기**에서 원하는 시점부터 다시 풀어 봅니다 |
 
-> 학습 프로젝트 서버라 운영 시간 밖에는 접속이 안 될 수 있습니다. 결제는 토스 테스트 모드라 실제 돈이 나가지 않습니다.
+> 학습 프로젝트 서버라 운영 시간 밖에는 접속이 안 될 수 있습니다. 그때는 [화면 흐름 미리보기](https://kosamigo.github.io/.github/)에서 캡처로 둘러볼 수 있습니다. 결제는 토스 테스트 모드라 실제 돈이 나가지 않습니다.
 
 <table>
 <tr>
