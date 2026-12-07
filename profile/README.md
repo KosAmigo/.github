@@ -9,7 +9,7 @@
 <a href="https://kosamigo.duckdns.org"><img src="https://img.shields.io/badge/지금_체험하기-kosamigo.duckdns.org-7C3AED?style=for-the-badge&logo=googlechrome&logoColor=white" alt="체험하기"></a>
 <a href="https://github.com/KosAmigo/pAIr-docs"><img src="https://img.shields.io/badge/문서-pAIr--docs-24292F?style=for-the-badge&logo=readthedocs&logoColor=white" alt="문서"></a>
 
-<img src="https://raw.githubusercontent.com/KosAmigo/pAIr-docs/main/설계/화면설계서/img/01-home.jpg" width="820" alt="pAIr 홈 화면">
+<img src="https://raw.githubusercontent.com/KosAmigo/pAIr-docs/main/%EC%84%A4%EA%B3%84/%ED%99%94%EB%A9%B4%EC%84%A4%EA%B3%84%EC%84%9C/img/01-home.jpg" width="820" alt="pAIr 홈 화면">
 
 </div>
 
@@ -27,16 +27,16 @@
 
 <table>
 <tr>
-<td><img src="https://raw.githubusercontent.com/KosAmigo/pAIr-docs/main/설계/화면설계서/img/05-exam.jpg" alt="응시 화면"></td>
-<td><img src="https://raw.githubusercontent.com/KosAmigo/pAIr-docs/main/설계/화면설계서/img/06-report.jpg" alt="리포트"></td>
+<td><img src="https://raw.githubusercontent.com/KosAmigo/pAIr-docs/main/%EC%84%A4%EA%B3%84/%ED%99%94%EB%A9%B4%EC%84%A4%EA%B3%84%EC%84%9C/img/05-exam.jpg" alt="응시 화면"></td>
+<td><img src="https://raw.githubusercontent.com/KosAmigo/pAIr-docs/main/%EC%84%A4%EA%B3%84/%ED%99%94%EB%A9%B4%EC%84%A4%EA%B3%84%EC%84%9C/img/06-report.jpg" alt="리포트"></td>
 </tr>
 <tr>
 <td align="center">응시 화면: 편집기, 실행, AI 채팅</td>
 <td align="center">리포트: 6개 역량과 근거</td>
 </tr>
 <tr>
-<td><img src="https://raw.githubusercontent.com/KosAmigo/pAIr-docs/main/설계/화면설계서/img/09-review.jpg" alt="복기 트리"></td>
-<td><img src="https://raw.githubusercontent.com/KosAmigo/pAIr-docs/main/설계/화면설계서/img/18-console-session-detail.jpg" alt="기업 콘솔"></td>
+<td><img src="https://raw.githubusercontent.com/KosAmigo/pAIr-docs/main/%EC%84%A4%EA%B3%84/%ED%99%94%EB%A9%B4%EC%84%A4%EA%B3%84%EC%84%9C/img/09-review.jpg" alt="복기 트리"></td>
+<td><img src="https://raw.githubusercontent.com/KosAmigo/pAIr-docs/main/%EC%84%A4%EA%B3%84/%ED%99%94%EB%A9%B4%EC%84%A4%EA%B3%84%EC%84%9C/img/18-console-session-detail.jpg" alt="기업 콘솔"></td>
 </tr>
 <tr>
 <td align="center">복기 트리: 갈라 다시 풀고 비교</td>
@@ -96,7 +96,7 @@
 
 ## 시스템 구성
 
-<img src="https://raw.githubusercontent.com/KosAmigo/pAIr-docs/main/설계/아키텍처/전체_시스템_아키텍처.png" width="100%" alt="전체 시스템 아키텍처">
+<img src="https://raw.githubusercontent.com/KosAmigo/pAIr-docs/main/%EC%84%A4%EA%B3%84/%EC%95%84%ED%82%A4%ED%85%8D%EC%B2%98/%EC%A0%84%EC%B2%B4_%EC%8B%9C%EC%8A%A4%ED%85%9C_%EC%95%84%ED%82%A4%ED%85%8D%EC%B2%98.png" width="100%" alt="전체 시스템 아키텍처">
 
 ## 저장소
 
