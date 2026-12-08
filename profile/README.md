@@ -6,10 +6,6 @@
 
 정답 코드만 보는 시험이 아니라, AI에게 무엇을 맡기고 어떻게 확인하고 어디서 직접 판단했는지를 잽니다.
 
-<a href="https://kosamigo.duckdns.org"><img src="https://raw.githubusercontent.com/KosAmigo/.github/main/profile/buttons/try.svg" alt="지금 직접 체험하기"></a>
-
-<sub>가입하면 체험 크레딧 200 지급 · 서버가 꺼져 있을 땐 아래 「서버 없이 보기」</sub>
-
 <a href="https://kosamigo.github.io/.github/"><img src="https://raw.githubusercontent.com/KosAmigo/.github/main/profile/buttons/preview.svg" alt="서버 없이 화면 보기"></a>
 <a href="https://kosamigo.github.io/.github/api/"><img src="https://raw.githubusercontent.com/KosAmigo/.github/main/profile/buttons/api.svg" alt="API 명세 Swagger"></a>
 <a href="https://github.com/KosAmigo/pAIr-docs"><img src="https://raw.githubusercontent.com/KosAmigo/.github/main/profile/buttons/docs.svg" alt="설계 문서"></a>
@@ -18,17 +14,18 @@
 
 </div>
 
-## 체험해 보기
+## 둘러보기
 
-| 순서 | 할 일 |
+[서버 없이 보기](https://kosamigo.github.io/.github/)에서 실제 화면 캡처를 흐름 순서대로 넘겨 봅니다. 위쪽 탭에서 흐름을 고르고 이전, 다음으로 넘깁니다.
+
+| 흐름 | 보는 화면 |
 | --- | --- |
-| 1 | [kosamigo.duckdns.org](https://kosamigo.duckdns.org)에 들어가 가입합니다. 가입하면 체험용 크레딧 200을 받습니다 |
-| 2 | **과제**에서 개발 과제(Java, Python, C++) 또는 비개발 과제를 고릅니다 |
-| 3 | 브라우저 편집기에서 코드를 고치고 실행하면서, 오른쪽 AI 채팅에 질문해 과제를 풉니다 |
-| 4 | 제출하면 AI 채점 모델 4표가 대화와 작업 기록을 근거로 6개 역량 점수를 매깁니다 |
-| 5 | **리포트**에서 근거 대화 인용과 코칭을 보고, **복기**에서 원하는 시점부터 다시 풀어 봅니다 |
+| 자가진단 | 과제 목록, 응시 화면(편집기, 실행, AI 채팅), 리포트, 복기, 랭킹 |
+| 실전 시험 | 메일 링크로 입장, 동의, 환경 점검, 대기실, 실전 응시 |
+| 기업 콘솔 | 회차 만들기, 회차 결과 |
+| 관리자 | AI 과제 생성, 과제 검수 |
 
-> 학습 프로젝트 서버라 운영 시간 밖에는 접속이 안 될 수 있습니다. 그때는 [화면 흐름 미리보기](https://kosamigo.github.io/.github/)에서 캡처로 둘러볼 수 있습니다. 결제는 토스 테스트 모드라 실제 돈이 나가지 않습니다.
+응시자는 개발 과제(Java, Python, C++)나 비개발 과제를 AI 채팅과 함께 풉니다. 제출하면 AI 채점 모델 4표가 대화와 작업 기록을 근거로 6개 역량 점수를 매기고, 리포트에서 근거 대화 인용과 코칭을 봅니다.
 
 <table>
 <tr>
