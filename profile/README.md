@@ -6,7 +6,7 @@
 
 정답 코드만 보는 시험이 아니라, AI에게 무엇을 맡기고 어떻게 확인하고 어디서 직접 판단했는지를 잽니다.
 
-<a href="https://kosamigo.github.io/.github/"><img src="https://raw.githubusercontent.com/KosAmigo/.github/main/profile/buttons/preview.svg" alt="서버 없이 화면 보기"></a>
+<a href="https://kosamigo.github.io/.github/"><img src="https://raw.githubusercontent.com/KosAmigo/.github/main/profile/buttons/preview.svg" alt="화면 미리보기"></a>
 <a href="https://kosamigo.github.io/.github/api/"><img src="https://raw.githubusercontent.com/KosAmigo/.github/main/profile/buttons/api.svg" alt="API 명세 Swagger"></a>
 <a href="https://github.com/KosAmigo/pAIr-docs"><img src="https://raw.githubusercontent.com/KosAmigo/.github/main/profile/buttons/docs.svg" alt="설계 문서"></a>
 
@@ -16,7 +16,7 @@
 
 ## 둘러보기
 
-[서버 없이 보기](https://kosamigo.github.io/.github/)에서 실제 화면 캡처를 흐름 순서대로 넘겨 봅니다. 위쪽 탭에서 흐름을 고르고 이전, 다음으로 넘깁니다.
+[화면 미리보기](https://kosamigo.github.io/.github/)에서 실제 화면 캡처를 흐름 순서대로 넘겨 봅니다. 위쪽 탭에서 흐름을 고르고 이전, 다음으로 넘깁니다.
 
 | 흐름 | 보는 화면 |
 | --- | --- |
