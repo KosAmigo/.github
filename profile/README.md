@@ -6,10 +6,13 @@
 
 정답 코드만 보는 시험이 아니라, AI에게 무엇을 맡기고 어떻게 확인하고 어디서 직접 판단했는지를 잽니다.
 
-<a href="https://kosamigo.duckdns.org"><img src="https://img.shields.io/badge/지금_체험하기-kosamigo.duckdns.org-7C3AED?style=for-the-badge&logo=googlechrome&logoColor=white" alt="체험하기"></a>
-<a href="https://kosamigo.github.io/.github/"><img src="https://img.shields.io/badge/서버_없이_둘러보기-화면_흐름-0EA5E9?style=for-the-badge&logo=githubpages&logoColor=white" alt="화면 흐름 미리보기"></a>
-<a href="https://kosamigo.github.io/.github/api/"><img src="https://img.shields.io/badge/API_명세-Swagger-85EA2D?style=for-the-badge&logo=swagger&logoColor=black" alt="API 명세"></a>
-<a href="https://github.com/KosAmigo/pAIr-docs"><img src="https://img.shields.io/badge/문서-pAIr--docs-24292F?style=for-the-badge&logo=readthedocs&logoColor=white" alt="문서"></a>
+<a href="https://kosamigo.duckdns.org"><img src="https://img.shields.io/badge/▶_지금_직접_체험하기-7C3AED?style=for-the-badge&logoColor=white" alt="지금 직접 체험하기" height="48"></a>
+
+<sub>가입하면 체험 크레딧 200 지급 · 서버가 꺼져 있을 땐 아래 「서버 없이 보기」</sub>
+
+<a href="https://kosamigo.github.io/.github/"><img src="https://img.shields.io/badge/서버_없이_보기-0369A1?style=for-the-badge" alt="서버 없이 화면 보기"></a>
+<a href="https://kosamigo.github.io/.github/api/"><img src="https://img.shields.io/badge/API_명세-15803D?style=for-the-badge" alt="API 명세 Swagger"></a>
+<a href="https://github.com/KosAmigo/pAIr-docs"><img src="https://img.shields.io/badge/설계_문서-374151?style=for-the-badge" alt="설계 문서"></a>
 
 <img src="https://raw.githubusercontent.com/KosAmigo/pAIr-docs/main/%EC%84%A4%EA%B3%84/%ED%99%94%EB%A9%B4%EC%84%A4%EA%B3%84%EC%84%9C/img/01-home.jpg" width="820" alt="pAIr 홈 화면">
 
